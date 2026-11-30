@@ -1,0 +1,15 @@
+username,topic,action,access
+alarmseal-device,alarmseal/moteur-01/telemetry,pub,allow
+alarmseal-device,alarmseal/moteur-01/events,pub,allow
+alarmseal-device,alarmseal/moteur-01/sync/summary,pub,allow
+alarmseal-device,alarmseal/moteur-01/command/result,pub,allow
+alarmseal-device,alarmseal/moteur-01/sync/request,sub,allow
+alarmseal-device,alarmseal/moteur-01/ack,sub,allow
+alarmseal-device,alarmseal/moteur-01/command,sub,allow
+alarmseal-server,alarmseal/moteur-01/telemetry,sub,allow
+alarmseal-server,alarmseal/moteur-01/events,sub,allow
+alarmseal-server,alarmseal/moteur-01/sync/summary,sub,allow
+alarmseal-server,alarmseal/moteur-01/command/result,sub,allow
+alarmseal-server,alarmseal/moteur-01/sync/request,pub,allow
+alarmseal-server,alarmseal/moteur-01/ack,pub,allow
+alarmseal-server,alarmseal/moteur-01/command,pub,allow

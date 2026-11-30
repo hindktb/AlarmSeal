@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+.env
+.runtime/
+*.sqlite*
+*.pem
+*.key
+*.log
+.config.*
+/wokwi-local/.pio/
+/wokwi-local/.vscode/
+/wokwi-local/include/secrets.h

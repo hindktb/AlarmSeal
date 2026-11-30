@@ -1,0 +1,48 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.22
+    ports:
+      - "127.0.0.1:8883:8883"
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mqtt/acl.conf:/mosquitto/config/acl.conf:ro
+      - ./.runtime/tls:/bootstrap/tls:ro
+    tmpfs:
+      - /run/alarmseal
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cp /bootstrap/tls/passwords /bootstrap/tls/server.pem /bootstrap/tls/server.key /run/alarmseal/
+        chown -R mosquitto:mosquitto /run/alarmseal
+        chmod 600 /run/alarmseal/passwords /run/alarmseal/server.key
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
+  node-red:
+    build: .
+    depends_on:
+      - mosquitto
+    environment:
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: 1880
+      ALARMSEAL_CONTAINER: 1
+      ALARMSEAL_MODE: ${ALARMSEAL_MODE:-demo}
+      ALARMSEAL_HMAC_KEY_HEX: ${ALARMSEAL_HMAC_KEY_HEX:?Lancer npm run setup}
+      ALARMSEAL_CREDENTIAL_SECRET: ${ALARMSEAL_CREDENTIAL_SECRET:?Lancer npm run setup}
+      MQTT_URL: mqtts://mosquitto:8883
+      MQTT_CA_FILE: /certs/ca.pem
+      MQTT_SERVER_PASSWORD: ${MQTT_SERVER_PASSWORD:?Lancer npm run setup}
+      STALE_MS: ${STALE_MS:-10000}
+      SUMMARY_TIMEOUT_MS: ${SUMMARY_TIMEOUT_MS:-15000}
+      SYNC_TIMEOUT_MS: ${SYNC_TIMEOUT_MS:-15000}
+      COMMAND_TIMEOUT_MS: ${COMMAND_TIMEOUT_MS:-5000}
+      NODE_RED_ADMIN_HASH: ${NODE_RED_ADMIN_HASH:-}
+      DASHBOARD_USER: ${DASHBOARD_USER:-}
+      DASHBOARD_PASSWORD_HASH: ${DASHBOARD_PASSWORD_HASH:-}
+      DASHBOARD_ORIGIN: ${DASHBOARD_ORIGIN:-}
+    ports:
+      - "127.0.0.1:1880:1880"
+    volumes:
+      - alarmseal-data:/app/.runtime
+      - ./.runtime/tls/ca.pem:/certs/ca.pem:ro
+volumes:
+  alarmseal-data:
