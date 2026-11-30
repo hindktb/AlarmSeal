@@ -3,3 +3,5 @@
 
 OneWire
 DallasTemperature
+PubSubClient
+ArduinoJson
