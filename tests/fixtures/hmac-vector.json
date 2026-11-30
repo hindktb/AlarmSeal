@@ -1,0 +1,22 @@
+{
+  "key_hex_test_only": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "event": {
+    "device_id": "moteur-01",
+    "seq": 1,
+    "type": "temp_over",
+    "temperature_deci_c": 800,
+    "vibration_index": 20,
+    "offline": true,
+    "prev_mac": "0000000000000000000000000000000000000000000000000000000000000000",
+    "mac": "723ae761b9a74e55d9012efa3727deb78cff1ce089c78ba51b0836458df4464e"
+  },
+  "summary": {
+    "device_id": "moteur-01",
+    "request_id": "sync-test",
+    "last_seq": 1,
+    "pending": 1,
+    "dropped": 0,
+    "last_mac": "723ae761b9a74e55d9012efa3727deb78cff1ce089c78ba51b0836458df4464e",
+    "mac": "4e6205b33e151defd3564561882891df2ecf8e2cf7d54c37b6ce9da48702ac7a"
+  }
+}

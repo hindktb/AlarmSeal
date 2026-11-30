@@ -1,0 +1,21 @@
+<script type="text/javascript">
+RED.nodes.registerType('alarmseal-mqtt', {
+  category: 'network',
+  color: '#c4c9ff',
+  defaults: { name: { value: '' } },
+  inputs: 1,
+  outputs: 2,
+  outputLabels: ['Message MQTT', 'Connexion au broker'],
+  icon: 'bridge.svg',
+  label: function () { return this.name || 'AlarmSeal MQTT'; }
+});
+</script>
+<script type="text/html" data-template-name="alarmseal-mqtt">
+  <div class="form-row">
+    <label for="node-input-name">Nom</label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+<script type="text/html" data-help-name="alarmseal-mqtt">
+  <p>Connexion MQTT du serveur. Les paramètres de connexion sont lus dans l’environnement.</p>
+</script>

@@ -1,0 +1,38 @@
+{
+  "name": "alarmseal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Supervision conditionnelle et journal IoT authentifié",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "setup:emqx": "node scripts/setup.js emqx",
+    "setup:public-demo": "node scripts/setup.js public-demo",
+    "setup:wokwi": "node scripts/setup.js wokwi",
+    "setup:wokwi-local": "node scripts/setup.js wokwi-local",
+    "start": "node scripts/start.js",
+    "start:wokwi": "node --env-file=.runtime/wokwi/.env scripts/start.js wokwi",
+    "start:wokwi-local": "node --env-file=.runtime/wokwi-local/.env scripts/start.js wokwi-local",
+    "start:emqx": "node --env-file=.runtime/emqx/.env node_modules/node-red/red.js --settings node-red/settings.js",
+    "start:public-demo": "node --env-file=.runtime/public-demo/.env node_modules/node-red/red.js --settings node-red/settings.js",
+    "broker": "node mqtt/local-broker.js",
+    "server": "node node_modules/node-red/red.js --settings node-red/settings.js",
+    "build:flow": "node scripts/build-flow.js",
+    "simulate": "node simulator/device-simulator.js",
+    "demo": "node simulator/device-simulator.js demo",
+    "test": "node --test tests/contract.test.js tests/supervisor.test.js",
+    "test:integration": "node --test tests/integration/stack.test.js"
+  },
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "^1.37.0",
+    "aedes": "^0.51.3",
+    "bcryptjs": "^3.0.3",
+    "mqtt": "^5.16.1",
+    "node-red": "^4.1.18"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}
